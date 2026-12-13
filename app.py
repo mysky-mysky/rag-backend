@@ -115,6 +115,9 @@ def read_root():
 async def upload_file(file: UploadFile = File(...)):
     global document_chunks, document_vectors
 
+    # 监控器1
+    print(f"[监控]收到文件:{file.filename}, 上传前内存里又{len(document_chunks)} 个片段")
+
     content = await file.read()
     text = ""
 
@@ -145,6 +148,9 @@ async def upload_file(file: UploadFile = File(...)):
         if vec:
             document_chunks.append(chunk)
             document_vectors.append(vec)
+
+    # 监控器2
+    print(f"[监控]{file.filename} 处理完毕,现在内存里又 {len(document_chunks)} 个片段")
 
     save_to_local()
 
