@@ -1,127 +1,244 @@
-import os  # 读取环境变量
-import io  # 在内存中处理文件流
-import pypdf  # 提取和解析 PDF 文件里的文字
-import docx  # 提取和解析 docx 文件里的文字
-import json  # 用于保存和读取本地文件
-import numpy as np
-from fastapi import FastAPI, UploadFile, File  # 接收前端传来的文件
-from fastapi.middleware.cors import CORSMiddleware  # 解决前端跨域请求被拦截
-from pydantic import BaseModel  # 校验前端发来的 JSON 数据格式
-from openai import OpenAI  # 调用兼容 OpenAI 格式的大模型接口
-from dotenv import load_dotenv  # 加载 .env 文件里的密钥
+# ============================================================
+# 导入需要的库
+# ============================================================
+import os          # 读取环境变量、操作路径
+import io          # 在内存中处理文件流，不落盘
+import json        # 读写本地 JSON 文件
+import uuid        # 生成随机 token，用于登录鉴权
+import datetime    # 获取当前日期，用于每日额度重置
+import pypdf       # 解析 PDF 文件
+import docx        # 解析 Word 文件
+import numpy as np # 向量计算
+from fastapi import FastAPI, UploadFile, File, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from openai import OpenAI
+from dotenv import load_dotenv
+import config      # 我们自己的配置文件，所有可调数字都在里面
 
-load_dotenv()  # 读取根目录的 .env 文件,避免把密钥写进代码里
+# ============================================================
+# 加载 .env 文件（它在上一级目录，所以要手动指路径）
+# ============================================================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))   # 当前文件所在目录
+ROOT_DIR = os.path.dirname(BASE_DIR)                     # 上一级目录
+load_dotenv(os.path.join(ROOT_DIR, ".env"))              # 读取上一级的 .env
 
-DB_FILE = "/tmp/knowledge_base.json"  # 这是放文件的
+# ============================================================
+# 初始化 FastAPI 应用
+# ============================================================
+app = FastAPI()
 
-# 定义全局内存数据库(一个存文本,一个存对应的向量)
-document_chunks = []
-document_vectors = []
-
-
-# 保存数据到本地为 json 文件
-def save_to_local():
-    data = {
-        "chunks": document_chunks,
-        "vectors": document_vectors
-    }
-    try:
-        with open(DB_FILE, 'w', encoding="utf-8") as f:
-            json.dump(data, f)
-    except Exception as e:
-        print(f"保存失败: {e}")
-
-
-# 从本地读取 json 文件
-def load_from_local():
-    global document_chunks, document_vectors
-    if os.path.exists(DB_FILE):
-        try:
-            with open(DB_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                document_chunks = data.get("chunks", [])
-                document_vectors = data.get("vectors", [])
-            print(f"成功从本地加载了 {len(document_chunks)} 个知识片段")
-        except Exception as e:
-            print(f"读取本地数据失败: {e}")
-
-
-app = FastAPI()  # 初始化api,把本地代码变成可访问的 web 接口
-load_from_local()
-
-# 允许跨域:允许别的域名和端口来访问后端
+# 允许跨域，前端才能调后端
 app.add_middleware(
-    CORSMiddleware,  # 启用 CORS 跨域资源
-    allow_origins=["*"],  # 允许任何前端域名访问
-    allow_methods=["*"],  # 允许任何 HTTP 请求方法
-    allow_headers=["*"],  # 允许任何请求头
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
-# 初始化 DeepSeek 客户端
+# 初始化 DeepSeek 客户端，用来生成回答
 client = OpenAI(
-    api_key=os.getenv("DEEPSEEK_API_KEY"),  # 从环境变量里读取 deep seek 密钥
-    base_url="https://api.deepseek.com"  # 向这个服务器发送请求
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    base_url="https://api.deepseek.com"
 )
 
 
-class ChatRequest(BaseModel):  # 定义一个数据校验模型(保证前端传来的数据是正确的)
-    message: str  # 数据必须是字符串
+# ============================================================
+# 读写 JSON 的工具函数
+# ============================================================
+def load_json(path, default):
+    """如果文件存在就读出来，不存在就返回默认值"""
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return default
 
 
-# 简单的切片函数
-def split_text(text, chunk_size=500, overlap=50):
-    # 定义一个切片函数,输入:需要切的文本,输出:包含所有文本的列表
-    chunks = []
-    start = 0
-    while start < len(text):
-        end = min(start + chunk_size, len(text))
-        chunks.append(text[start:end])
-        start += chunk_size - overlap
-    return chunks  # 返回包含所有文本的列表
+def save_json(path, data):
+    """把数据写回 JSON 文件"""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
 
 
-# 核心:调用云端接口生成向量
+# ============================================================
+# 启动时加载账号、团队、用量
+# ============================================================
+ACCOUNTS = load_json("accounts.json", {})  # 账号表
+TEAMS = load_json("teams.json", {})        # 团队额度表
+USAGE = load_json("usage.json", {})        # 每日用量
+os.makedirs("knowledge", exist_ok=True)    # 每个团队的切片和向量存这里
+
+
+# ============================================================
+# 日期工具
+# ============================================================
+def today():
+    """返回今天的日期字符串，比如 2026-12-17"""
+    return datetime.date.today().isoformat()
+
+
+# ============================================================
+# 每个团队的知识库数据
+# ============================================================
+def get_team_data(team_id):
+    """读某个团队的切片和向量，没有就返回空结构"""
+    return load_json(f"knowledge/{team_id}.json", {"chunks": [], "vectors": []})
+
+
+def save_team_data(team_id, data):
+    """把某个团队的切片和向量存回文件"""
+    save_json(f"knowledge/{team_id}.json", data)
+
+
+# ============================================================
+# 每日用量统计
+# ============================================================
+def get_usage(team_id):
+    """拿到某团队今天的用量；没有就初始化为 0"""
+    d = today()
+    USAGE.setdefault(d, {})
+    USAGE[d].setdefault(team_id, {"chat": 0, "upload": 0})
+    return USAGE[d][team_id]
+
+
+def check_quota(team_id, kind):
+    """
+    检查某团队今天是否还有额度
+    kind: 'chat' 或 'upload'
+    返回: (是否还有额度, 当前上限是多少)
+    """
+    # 先看这个团队下的账号是否已付费
+    paid = False
+    for u, info in ACCOUNTS.items():
+        if info["team_id"] == team_id:
+            paid = info["is_paid"]
+            break
+
+    if not paid:
+        # 未付费：用免费额度（每账号每天）
+        limit = config.FREE_DAILY_CHAT if kind == "chat" else config.FREE_DAILY_UPLOAD
+    else:
+        # 已付费：用团队额度（teams.json 里单独配置）
+        team_cfg = TEAMS.get(team_id, {})
+        key = "daily_chat_limit" if kind == "chat" else "daily_upload_limit"
+        default = config.DEFAULT_TEAM_CHAT_LIMIT if kind == "chat" else config.DEFAULT_TEAM_UPLOAD_LIMIT
+        limit = team_cfg.get(key, default)
+
+    usage = get_usage(team_id)
+    return usage[kind] < limit, limit
+
+
+def inc_usage(team_id, kind):
+    """某团队今天某种用量 +1，并写回文件"""
+    get_usage(team_id)[kind] += 1
+    save_json("usage.json", USAGE)
+
+
+# ============================================================
+# 向量化（调用阿里云百炼）
+# ============================================================
 def get_embedding(text):
+    """把一段文字转成向量；失败返回 None"""
     try:
-        # 这里用的是阿里云,可以替换为腾讯云
-        emb_client = OpenAI(
+        emb = OpenAI(
             api_key=os.getenv("ALIYUN_API_KEY"),
             base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
         )
-        response = emb_client.embeddings.create(
-            model="text-embedding-v2",
-            input=text
-        )
-        return response.data[0].embedding
+        r = emb.embeddings.create(model="text-embedding-v2", input=text)
+        return r.data[0].embedding
     except Exception as e:
         print(f"向量化失败: {e}")
         return None
 
 
-# 计算两个向量的余弦相似度
-def cosine_similarity(vecA, vecB):
-    dot_product = np.dot(vecA, vecB)
-    normA = np.linalg.norm(vecA)
-    normB = np.linalg.norm(vecB)
-    return dot_product / (normA * normB)
+# ============================================================
+# 余弦相似度
+# ============================================================
+def cosine_similarity(a, b):
+    """计算两个向量的相似度，越大越相似"""
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
 
-@app.get("/")
-def read_root():
-    return {"message": "RAG 后端服务已就绪！"}
+# ============================================================
+# 文本切片
+# ============================================================
+def split_text(text, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVERLAP):
+    """把长文本切成一块一块，块之间保留 overlap 重叠"""
+    chunks, start = [], 0
+    while start < len(text):
+        end = min(start + size, len(text))
+        chunks.append(text[start:end])
+        start += size - overlap
+    return chunks
 
 
+# ============================================================
+# 请求数据格式
+# ============================================================
+class ChatRequest(BaseModel):
+    message: str
+
+
+# ============================================================
+# 鉴权：每次请求都要检查 username + token
+# ============================================================
+def auth(username: str, token: str):
+    """检查账号是否存在、token 是否有效"""
+    if username not in ACCOUNTS:
+        raise HTTPException(401, "账号不存在")
+    if ACCOUNTS[username]["active_token"] != token:
+        raise HTTPException(401, "登录已失效，请重新登录")
+    return ACCOUNTS[username]
+
+
+# ============================================================
+# 登录接口
+# ============================================================
+@app.post("/api/login")
+def login(req: dict):
+    """校验账号密码，成功后生成新 token，旧 token 自动失效"""
+    u, p = req.get("username"), req.get("password")
+    if u not in ACCOUNTS or ACCOUNTS[u]["password"] != p:
+        raise HTTPException(401, "账号或密码错误")
+
+    # 生成新 token 并覆盖旧的 → 实现“异地登录踢掉前一个”
+    token = uuid.uuid4().hex
+    ACCOUNTS[u]["active_token"] = token
+    save_json("accounts.json", ACCOUNTS)
+
+    return {
+        "token": token,
+        "team_id": ACCOUNTS[u]["team_id"],
+        "is_paid": ACCOUNTS[u]["is_paid"]
+    }
+
+
+# ============================================================
+# 上传接口
+# ============================================================
 @app.post("/api/upload")
-async def upload_file(file: UploadFile = File(...)):
-    global document_chunks, document_vectors
+async def upload_file(
+    file: UploadFile = File(...),
+    username: str = Header(...),   # 请求头里必须带账号
+    token: str = Header(...)       # 请求头里必须带 token
+):
+    acc = auth(username, token)    # 先鉴权
+    team_id = acc["team_id"]       # 拿到这个账号所在的团队
 
-    # 监控器1
-    print(f"[监控]收到文件:{file.filename}, 上传前内存里又{len(document_chunks)} 个片段")
+    # 检查上传额度
+    ok, limit = check_quota(team_id, "upload")
+    if not ok:
+        raise HTTPException(429, f"今日上传额度已用完（{limit}）")
 
+    # 读取文件内容
     content = await file.read()
-    text = ""
 
-    # 解析文件:提取上传的文件里边的文字
+    # 限制文件大小
+    if len(content) > config.MAX_FILE_SIZE_MB * 1024 * 1024:
+        raise HTTPException(400, f"文件不能超过 {config.MAX_FILE_SIZE_MB}MB")
+
+    # 按文件类型解析文字
+    text = ""
     if file.filename.endswith(".pdf"):
         reader = pypdf.PdfReader(io.BytesIO(content))
         for page in reader.pages:
@@ -131,73 +248,96 @@ async def upload_file(file: UploadFile = File(...)):
         for para in doc.paragraphs:
             text += para.text + "\n"
     else:
-        return {"message": "不支持的文件格式"}
+        raise HTTPException(400, "只支持 PDF / DOCX")
 
     # 切片
     chunks = split_text(text)
     if not chunks:
-        return {"message": "文档中没有文字"}
+        raise HTTPException(400, "文档没有文字")
 
-    # 打开这两行,意味着清空旧数据(注释掉:多次上传累加)
-    # document_chunks = []
-    # document_vectors = []
+    # 每段切片转向量，存到这个团队的知识库文件里
+    team_data = get_team_data(team_id)
+    for c in chunks:
+        v = get_embedding(c)
+        if v:
+            team_data["chunks"].append(c)
+            team_data["vectors"].append(v)
 
-    # 批量生成向量并存入内存
-    for chunk in chunks:
-        vec = get_embedding(chunk)
-        if vec:
-            document_chunks.append(chunk)
-            document_vectors.append(vec)
-
-    # 监控器2
-    print(f"[监控]{file.filename} 处理完毕,现在内存里又 {len(document_chunks)} 个片段")
-
-    save_to_local()
+    save_team_data(team_id, team_data)
+    inc_usage(team_id, "upload")   # 用量 +1
 
     return {"message": "上传成功", "chunks": len(chunks)}
 
 
+# ============================================================
+# 提问接口
+# ============================================================
 @app.post("/api/chat")
-async def chat(req: ChatRequest):
-    message = req.message
-    if not message:
-        return {"error": "消息不能为空"}
+async def chat(
+    req: ChatRequest,
+    username: str = Header(...),
+    token: str = Header(...)
+):
+    acc = auth(username, token)
+    team_id = acc["team_id"]
 
-    if not document_vectors:
-        return {"reply": "抱歉,请先上传文档"}
+    # 检查提问额度
+    ok, limit = check_quota(team_id, "chat")
+    if not ok:
+        raise HTTPException(429, f"今日提问额度已用完（{limit}）")
 
-    # 1. 获取问题的向量
-    query_vec = get_embedding(message)
-    if not query_vec:
-        return {"error": "查询向量化失败, 请检查API Key"}
+    # 读这个团队的知识库
+    team_data = get_team_data(team_id)
+    if not team_data["vectors"]:
+        return {"reply": "请先上传文档"}
 
-    # 2. 遍历计算相似度
-    scores = []
-    for i, vec in enumerate(document_vectors):
-        score = cosine_similarity(query_vec, vec)
-        scores.append((i, score))
+    # 把用户问题转成向量
+    qv = get_embedding(req.message)
+    if not qv:
+        return {"error": "向量化失败"}
 
-    # 3. 排序并去前5个
+    # 和每个切片算相似度，排序取前 TOP_K 个
+    scores = [(i, cosine_similarity(qv, v)) for i, v in enumerate(team_data["vectors"])]
     scores.sort(key=lambda x: x[1], reverse=True)
-    top_indices = [idx for idx, _ in scores[:5]]
+    top = [i for i, _ in scores[:config.TOP_K]]
+    context = "\n\n".join(team_data["chunks"][i] for i in top)
 
-    # 4. 拼接上下文
-    context = "\n\n".join(document_chunks[idx] for idx in top_indices)
-
-    prompt = f"""请根据以下文档片段回答用户问题。如果文档中没有相关信息，请直接回答“文档中未提及”。
+    # 拼提示词，让大模型根据资料回答
+    prompt = f"""请根据以下文档片段回答问题。文档中没有的信息，请回答“文档中未提及”。
 
 文档片段：
 {context}
 
-用户问题：{message}
+用户问题：{req.message}
 """
 
+    # 调 DeepSeek 生成回答
     try:
-        response = client.chat.completions.create(
+        resp = client.chat.completions.create(
             model="deepseek-chat",
-            messages=[{"role": "user", "content": prompt}]
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=config.LLM_MAX_TOKENS
         )
-        reply = response.choices[0].message.content
+        reply = resp.choices[0].message.content
+        inc_usage(team_id, "chat")   # 用量 +1
         return {"reply": reply}
     except Exception as e:
         return {"error": str(e)}
+
+
+# ============================================================
+# 根路径，用来测服务器是否活着
+# ============================================================
+@app.get("/")
+def root():
+    return {"message": "RAG 后端已就绪"}
+
+
+# ============================================================
+# 直接运行这个文件时启动服务器
+# ============================================================
+if __name__ == "__main__":
+    import uvicorn
+    import os
+    port = int(os.environ.get("PORT", 5001))
+    uvicorn.run(app, host="0.0.0.0", port=port)
