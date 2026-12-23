@@ -1,402 +1,502 @@
 {
   "team_1001": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": true
   },
   "team_1002": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1003": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1004": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1005": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1006": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1007": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1008": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1009": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1010": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1011": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1012": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1013": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1014": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1015": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1016": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1017": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1018": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1019": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1020": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1021": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1022": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1023": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1024": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1025": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1026": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1027": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1028": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1029": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1030": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1031": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1032": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1033": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1034": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1035": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1036": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1037": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1038": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1039": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1040": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1041": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1042": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1043": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1044": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1045": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1046": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1047": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1048": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1049": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1050": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1051": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1052": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1053": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1054": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1055": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1056": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1057": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1058": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1059": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1060": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1061": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1062": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1063": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1064": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1065": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1066": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1067": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1068": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1069": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1070": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1071": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1072": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1073": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1074": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1075": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1076": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1077": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1078": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1079": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1080": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1081": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1082": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1083": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1084": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1085": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1086": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1087": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1088": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1089": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1090": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1091": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1092": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1093": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1094": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1095": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1096": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1097": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1098": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1099": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   },
   "team_1100": {
     "daily_chat_limit": 1000,
-    "daily_upload_limit": 20
+    "daily_upload_limit": 20,
+    "authorized": false
   }
 }
