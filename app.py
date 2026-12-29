@@ -73,6 +73,27 @@ TEAMS = load_json("teams.json", {})         # 团队配置（含 authorized 开�
 USAGE = load_json("usage.json", {})         # 每日用量
 os.makedirs("knowledge", exist_ok=True)     # 每个团队的知识库目录
 
+# ============================================================
+# 演示账号：线上没有 accounts.json 时自动补一个
+# 演示账号不限额度，方便测试和演示
+# ============================================================
+if "demo" not in ACCOUNTS:
+    ACCOUNTS["demo"] = {
+        "password": "demo123456",
+        "team_id": "team_demo",
+        "is_paid": False,
+        "active_token": ""
+    }
+    save_json("accounts.json", ACCOUNTS)
+
+if "team_demo" not in TEAMS:
+    TEAMS["team_demo"] = {
+        "authorized": False,
+        "daily_chat_limit": 999999,
+        "daily_upload_limit": 999999
+    }
+    save_json("teams.json", TEAMS)
+
 
 # ============================================================
 # 日期工具
@@ -112,6 +133,10 @@ def get_usage(team_id):
 # authorized=true  → 团队额度（teams.json 里 daily_*_limit）
 # ============================================================
 def check_quota(team_id, kind):
+    # 演示账号不限制额度
+    if team_id == "team_demo":
+        return True, 999999
+
     team_cfg = TEAMS.get(team_id, {})
     authorized = team_cfg.get("authorized", False)
 

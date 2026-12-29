@@ -498,5 +498,10 @@
     "daily_chat_limit": 1000,
     "daily_upload_limit": 20,
     "authorized": false
+  },
+  "team_demo": {
+    "authorized": false,
+    "daily_chat_limit": 999999,
+    "daily_upload_limit": 999999
   }
 }
