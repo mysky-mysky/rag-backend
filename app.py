@@ -273,6 +273,9 @@ async def upload_file(
     else:
         raise HTTPException(400, "只支持 PDF / DOCX")
 
+    print("=== EXTRACTED TEXT ===")
+    print(text[:1000])  # 先看前1000字，别一次性打太多
+
     # 切片
     chunks = split_text(text)
     if not chunks:
