@@ -6,7 +6,7 @@ DEFAULT_TEAM_CHAT_LIMIT = 1000 # 团队每天提问上限（默认）
 DEFAULT_TEAM_UPLOAD_LIMIT = 20 # 团队每天上传上限（默认）
 
 MAX_FILE_SIZE_MB = 5           # 单文件大小上限
-CHUNK_SIZE = 500               # 切片大小
+CHUNK_SIZE = 300               # 切片大小
 CHUNK_OVERLAP = 50             # 切片重叠
 
 TOP_K = 5                      # 检索返回前几个片段

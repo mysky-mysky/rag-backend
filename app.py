@@ -266,6 +266,10 @@ async def upload_file(
         doc = docx.Document(io.BytesIO(content))
         for para in doc.paragraphs:
             text += para.text + "\n"
+        for table in doc.tables:  # 将表格也切一下
+            for row in table.rows:
+                row_text = [cell.text.strip() for cell in row.cells]
+                text += " | ".join(row_text) + "\n"
     else:
         raise HTTPException(400, "只支持 PDF / DOCX")
 
